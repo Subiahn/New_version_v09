@@ -1,0 +1,14 @@
+timeout: 10
+sites:
+  - name: site1
+    type: table                # HTML 표의 <td>에서 읽기
+    url: "http://hostname.example.invalid:5000/search"
+    search_param_name: search  # 조회 URL: <url>?search=<IP>
+    verify_ssl: true
+    hostname_index: 2          # 각 <tr>의 <td>를 0부터 센 위치 (모든 <td>를 셉니다)
+    ip_index: 7
+  - name: site2
+    type: input                # 같은 <tr> 안의 <input name="IP">, <input name="HOSTNAME"> 값을 읽기
+    url: "http://hostname.example.invalid:5002/search"
+    search_param_name: search
+    verify_ssl: true
